@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beautiful Memories - Thagana ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MEMORY PAGE -->
+
+    <section class="memory-page">
+
+        <a href="index.html#gallery" class="back-btn">
+            ← Back to Gallery
+        </a>
+
+        <div class="memory-content">
+
+            <h1 id="memoryTitle">Our Beautiful Memories ❤️</h1>
+
+            <p>Six pictures, countless memories and endless love!</p>
+
+
+            <!-- SIX PHOTO GALLERY -->
+
+            <div class="memory-gallery">
+
+                <div class="memory-photo">
+                    <img src="photos/photo4.jpeg"
+                         alt="Beautiful Moments"
+                         tabindex="0"
+                         role="button">
+                    <h3>Beautiful Moments ❤️</h3>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="photos/photo5.jpeg"
+                         alt="Sweet Memories"
+                         tabindex="0"
+                         role="button">
+                    <h3>Sweet Memories 💕</h3>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="photos/photo6.jpeg"
+                         alt="Lovely Smiles"
+                         tabindex="0"
+                         role="button">
+                    <h3>Lovely Smiles 🌸</h3>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="photos/photo7.jpeg"
+                         alt="Special Days"
+                         tabindex="0"
+                         role="button">
+                    <h3>Special Days ✨</h3>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="photos/photo8.jpeg"
+                         alt="Forever Together"
+                         tabindex="0"
+                         role="button">
+                    <h3>Forever Together 🥰</h3>
+                </div>
+
+                <div class="memory-photo">
+                    <img src="photos/photo9.jpeg"
+                         alt="Unforgettable Times"
+                         tabindex="0"
+                         role="button">
+                    <h3>Unforgettable Times ❤️</h3>
+                </div>
+
+            </div>
+
+
+            <!-- MEMORY ENDING -->
+
+            <h2>Every Memory Is Precious ❤️</h2>
+
+            <p>
+                Every photograph holds a beautiful story.
+                These moments will stay in our hearts forever.
+            </p>
+
+            <h2>Love You Thagana! 💖</h2>
+
+        </div>
+
+    </section>
+
+
+    <!-- FULLSCREEN PHOTO VIEWER -->
+
+    <div id="photoViewer"
+         class="photo-viewer"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Photo preview">
+
+        <button class="close-viewer"
+                id="closeViewer"
+                aria-label="Close photo">
+            ×
+        </button>
+
+        <img id="expandedPhoto"
+             src=""
+             alt="Beautiful Memory">
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // DYNAMIC MEMORY TITLE
+
+        const params = new URLSearchParams(window.location.search);
+        const title = params.get("title");
+
+        if (title) {
+            document.getElementById("memoryTitle").textContent =
+                title + " ❤️";
+        }
+
+
+        // PHOTO VIEWER ELEMENTS
+
+        const photoViewer = document.getElementById("photoViewer");
+        const expandedPhoto = document.getElementById("expandedPhoto");
+        const closeViewer = document.getElementById("closeViewer");
+
+        const memoryPhotos = document.querySelectorAll(".memory-photo img");
+
+        let previousPhoto = null;
+
+
+        // OPEN PHOTO
+
+        function openPhoto(photo) {
+
+            previousPhoto = photo;
+
+            expandedPhoto.src = photo.src;
+            expandedPhoto.alt = photo.alt;
+
+            photoViewer.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+            closeViewer.focus();
+
+        }
+
+
+        // CLICK OR KEYBOARD TO OPEN PHOTO
+
+        memoryPhotos.forEach(photo => {
+
+            photo.addEventListener("click", function () {
+
+                openPhoto(this);
+
+            });
+
+            photo.addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter" || event.key === " ") {
+
+                    event.preventDefault();
+
+                    openPhoto(this);
+
+                }
+
+            });
+
+        });
+
+
+        // CLOSE PHOTO VIEWER
+
+        function closePhoto() {
+
+            photoViewer.classList.remove("active");
+
+            expandedPhoto.src = "";
+
+            document.body.style.overflow = "";
+
+            if (previousPhoto) {
+                previousPhoto.focus();
+            }
+
+        }
+
+
+        // CLOSE BUTTON
+
+        closeViewer.addEventListener("click", closePhoto);
+
+
+        // CLICK OUTSIDE PHOTO TO CLOSE
+
+        photoViewer.addEventListener("click", function(event) {
+
+            if (event.target === photoViewer) {
+
+                closePhoto();
+
+            }
+
+        });
+
+
+        // ESCAPE KEY TO CLOSE
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape" &&
+                photoViewer.classList.contains("active")) {
+
+                closePhoto();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

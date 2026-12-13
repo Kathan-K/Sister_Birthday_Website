@@ -1,0 +1,535 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9aC8, #c9a0ff, #ffd6e7);
+    background-size: 300% 300%;
+    animation: backgroundMove 10s ease infinite;
+    color: #702653;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.content {
+    width: 100%;
+    max-width: 750px;
+    padding: 55px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(100, 20, 80, 0.15);
+    animation: appear 2s ease;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 9vw, 85px);
+    color: #c21870;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: clamp(20px, 4vw, 30px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+button {
+    background: linear-gradient(45deg, #d63384, #a855f7);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px #d6338450;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#birthdayMessage {
+    margin-top: 35px;
+    padding: 25px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 20px;
+    animation: appear 1s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatHeart 4s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes backgroundMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@media (max-width: 600px) {
+    .content {
+        padding: 35px 20px;
+    }
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #d63384;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #702653;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #d63384;
+}
+
+/* SECTION STYLING */
+
+.about,
+.birthday,
+.gallery-section {
+    padding: 90px 7%;
+    text-align: center;
+    scroll-margin-top: 85px;
+}
+
+.about {
+    background: #fff0f6;
+}
+
+.birthday {
+    background: #f8e7ff;
+}
+
+.gallery-section {
+    background: #ffe1ef;
+}
+
+.about-card,
+.birthday-card {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.about-card h3,
+.birthday-card h3 {
+    color: #d63384;
+    margin-bottom: 20px;
+}
+
+.cake {
+    font-size: 90px;
+    margin-bottom: 20px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #d63384;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #a61e65;
+    transform: scale(1.05);
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.photo-card {
+    background: white;
+    padding: 12px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-8px);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.photo-card h3 {
+    padding: 15px 5px;
+    color: #d63384;
+}
+
+footer {
+    background: #d63384;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 8px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar ul li a {
+        font-size: 13px;
+    }
+
+    .about-card,
+    .birthday-card {
+        padding: 25px 15px;
+    }
+}
+
+/* BEAUTIFUL PHOTO GALLERY */
+
+.photo-card {
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-card img {
+    transition: transform 0.5s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-section h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #c21870;
+}
+
+.gallery-section > p {
+    color: #702653;
+    font-size: 16px;
+}
+
+.photo-card h3 {
+    font-size: 16px;
+}
+
+/* CLICKABLE GALLERY CARDS */
+
+.gallery a.photo-card {
+    display: block;
+    text-decoration: none;
+    color: #702653;
+    cursor: pointer;
+}
+
+.gallery a.photo-card span {
+    display: block;
+    color: #d63384;
+    font-size: 13px;
+    padding-bottom: 12px;
+}
+
+.gallery a.photo-card:hover {
+    transform: translateY(-10px);
+}
+
+/* HIGHER QUALITY PHOTO DISPLAY */
+
+.photo-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 15px;
+}
+
+/* INDIVIDUAL MEMORY PAGE */
+
+.memory-page {
+    min-height: 100vh;
+    padding: 35px 20px 60px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe1ef, #eedcff);
+}
+
+.back-btn {
+    display: inline-block;
+    background: #d63384;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-bottom: 35px;
+}
+
+.memory-content {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+}
+
+.memory-content h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 7vw, 65px);
+    color: #c21870;
+}
+
+.memory-content img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 70vh;
+    height: auto;
+    object-fit: contain;
+    margin: 25px auto;
+    border-radius: 20px;
+}
+
+.memory-content h2 {
+    color: #d63384;
+    margin: 20px 0;
+}
+
+.memory-content p {
+    line-height: 2;
+}
+
+.love-message {
+    color: #c21870;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .memory-content {
+        padding: 20px 12px;
+    }
+}
+
+/* BEAUTIFUL MEMORY PHOTO FRAMES */
+
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.memory-photo {
+    background: #ffffff;
+    padding: 18px;
+    border: 3px solid #f7b6d2;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(180, 70, 130, 0.15);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memory-photo:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(180, 70, 130, 0.25);
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #fff0f6;
+    border-radius: 12px;
+    display: block;
+}
+
+.memory-photo h3 {
+    color: #d63384;
+    margin-top: 18px;
+    font-size: 19px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .memory-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .memory-gallery {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .memory-photo img {
+        height: 280px;
+    }
+}
+
+/* FULLSCREEN PHOTO VIEWER */
+
+.memory-photo img {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.photo-viewer {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.photo-viewer.active {
+    display: flex;
+}
+
+.photo-viewer img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255, 150, 200, 0.4);
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: #e83287;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@media (max-width: 550px) {
+    .photo-viewer img {
+        max-width: 100%;
+        max-height: 80vh;
+    }
+}
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .memory-gallery {
+        grid-template-columns: 1fr;
+    }
+}
